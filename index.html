@@ -180,6 +180,10 @@ toggle.onclick = () => { toggle.classList.toggle('active'); overlay.classList.to
 overlay.querySelectorAll('a').forEach(a => a.onclick = () => { toggle.classList.remove('active'); overlay.classList.remove('open'); });
 
 let n = 1; const TOTAL = 10;
+  const FOTOS = [
+  "IMG_001.jpg", "IMG_002.jpg", "IMG_003.jpg", "IMG_004.jpg", "IMG_005.jpg",
+  "IMG_006.jpg", "IMG_007.jpg", "IMG_008.jpg", "IMG_009.jpg", "IMG_010.jpg"
+];
 function show(step) {
   n = (n - 1 + step + TOTAL) % TOTAL + 1;
   $('hero-img').src = `img/foto${n}.jpg`;
