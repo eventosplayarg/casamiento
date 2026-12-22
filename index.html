@@ -179,14 +179,16 @@ const toggle = $('menuToggle'), overlay = $('navOverlay');
 toggle.onclick = () => { toggle.classList.toggle('active'); overlay.classList.toggle('open'); };
 overlay.querySelectorAll('a').forEach(a => a.onclick = () => { toggle.classList.remove('active'); overlay.classList.remove('open'); });
 
-let n = 1; const TOTAL = 10;
-  const FOTOS = [
-  "IMG-20261205-WA0052(1)_063429.jpg", "IMG_002.jpg", "IMG_003.jpg", "IMG_004.jpg", "IMG_005.jpg",
+let n = 1;
+const FOTOS = [
+  "IMG-20261205-WA0052(1)_063429.jpg",
+  "IMG_002.jpg", "IMG_003.jpg", "IMG_004.jpg", "IMG_005.jpg",
   "IMG_006.jpg", "IMG_007.jpg", "IMG_008.jpg", "IMG_009.jpg", "IMG_010.jpg"
 ];
+const TOTAL = FOTOS.length;
 function show(step) {
   n = (n - 1 + step + TOTAL) % TOTAL + 1;
-  $('hero-img').src = `IMG-20261205-WA0052(1)_063429.jpg`;
+  $('hero-img').src = FOTOS[n - 1];
   $('photoCount').textContent = `${n} / ${TOTAL}`;
 }
 $('prevBtn').onclick = () => show(-1);
